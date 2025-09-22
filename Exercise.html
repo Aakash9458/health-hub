@@ -1,0 +1,586 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<title>Health Hub</title>
+	<meta name="description" content>
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link href="https://fonts.googleapis.com/css?family=Barlow:400,600,700,800,900%7CMontserrat:800" rel="stylesheet">
+	<link rel="shortcut icon" href="assets/img/Favicon.png" type="image/x-icon">
+	<link rel="apple-touch-icon" href="apple-touch-icon.html">
+	<link rel="stylesheet" href="assets/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+	<link rel="stylesheet" type="text/css" href="assets/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="assets/css/animate.css">
+	<link rel="stylesheet" type="text/css" href="assets/css/iconfont.css">
+	<link rel="stylesheet" type="text/css" href="assets/css/owl.carousel.min.css">
+	<link rel="stylesheet" type="text/css" href="assets/css/owl.theme.default.min.css">
+	<link rel="stylesheet" type="text/css" href="assets/css/magnific-popup.css">
+	<link rel="stylesheet" href="assets/css/plugins.css" />
+	<link rel="stylesheet" type="text/css" href="assets/css/style.css">
+	<link rel="stylesheet" href="assets/css/responsive.css" />
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+	<style>
+		/* Global Styles */
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			font-family: 'Barlow', sans-serif;
+			font-size: 16px;
+			line-height: 1.5;
+			color: #333;
+			background-color: #f9f9f9;
+		}
+
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6 {
+			font-weight: bold;
+			color: #222;
+			margin-bottom: 10px;
+		}
+
+		p {
+			margin-bottom: 20px;
+		}
+
+		a {
+			text-decoration: none;
+			color: #337ab7;
+		}
+
+		a:hover {
+			color: #23527c;
+		}
+
+		/* Exercise Examples Styles */
+
+		.exercise-examples {
+			padding: 40px;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+		}
+
+		.exercise-card {
+			padding: 20px;
+			width: 100%;
+			background-color: #ffffff;
+			border: 1px solid #d6d5d5;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+			transition: box-shadow 0.2s ease;
+			margin-bottom: 10px;
+			color: #222;
+			display: flex;
+			align-items: center;
+			justify-content: space-evenly;
+		}
+
+		.exercise-card:hover {
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+		}
+
+		.exercise-card img {
+			width: 30%;
+			height: 40vh;
+			object-fit: cover;
+			border-radius: 10px;
+		}
+
+		.exercise-card h3 {
+			margin-top: 10px;
+			font-size: 18px;
+		}
+
+		.exercise-card p {
+			margin-bottom: 20px;
+			font-size: 14px;
+			color: #666;
+		}
+
+		/* Search Bar Styles */
+
+		.search-bar {
+			padding: 20px;
+			background-color: #fff;
+			border: 1px solid #ddd;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+			margin-bottom: 50px;
+
+		}
+
+		.search-bar input[type="text"] {
+			padding: 10px;
+			font-size: 16px;
+			width: 100%;
+			border: none;
+			border-radius: 10px;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+		}
+
+		#searchInput {
+			border: none;
+			background-color: #e6e6e6;
+			border-radius: 20px;
+			padding: 5px;
+			width: 40%;
+			height: 7vh;
+		}
+
+		button {
+			border: none;
+			border-radius: 10px;
+		}
+
+		.search-bar button[type="submit"] {
+			padding: 10px 20px;
+			font-size: 16px;
+			background-color: #337ab7;
+			color: #fff;
+			border: none;
+			border-radius: 10px;
+			cursor: pointer;
+		}
+
+		.search-bar button[type="submit"]:hover {
+			background-color: #23527c;
+		}
+
+		/* Responsive Styles */
+
+		@media (max-width: 1200px) {
+			.exercise-card {
+				width: calc(50% - 20px);
+			}
+		}
+
+		@media (max-width: 768px) {
+			#searchInput {
+				width: 60%;
+			}
+
+			.exercise-card {
+				width: 100%;
+			}
+
+			.search-bar {
+				flex-direction: column;
+			}
+
+			.search-bar input[type="text"] {
+				margin-bottom: 10px;
+			}
+
+		}
+
+		@media (max-width: 480px) {
+			#searchInput {
+				width: 80%;
+			}
+
+			.header nav ul {
+				flex-direction: column;
+			}
+
+			.header nav li {
+				margin-bottom: 10px;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<header style="background-color: #fff;position: relative;" class="elementskit-header xs-header-transparent">
+		<div class="xs-container">
+			<div class="xs-navbar">
+				<a class="xs-navbar-brand" href="index.html">
+					<img style="height: 9vh;border-radius: 9px;" src="assets/img/logo.png" alt="navbar logo">
+				</a>
+				<nav class="elementskit-navbar ml-auto">
+
+
+					<button class="elementskit-menu-hamburger elementskit-menu-toggler">
+						<span class="elementskit-menu-hamburger-icon"></span>
+						<span class="elementskit-menu-hamburger-icon"></span>
+						<span class="elementskit-menu-hamburger-icon"></span>
+					</button>
+
+
+					<div class="elementskit-menu-container elementskit-menu-offcanvas-elements">
+
+						<ul class="elementskit-navbar-nav nav-alignment-dynamic">
+							<li><a href="index.html">Home</a></li>
+							<li><a href="NutritionChart.html">Nutrition</a></li>
+							<li><a href="AI-Coach.html">AI Coach</a></li>
+							<li><a href="#">Exercise</a></li>
+							<li><a href="contact.html">Contact Us</a></li>
+							<li><a href="#" class="offset-side-bar xs-modal-popup">Login <img style="margin-left:0.5vw;"
+										width="30" height="30" src="https://img.icons8.com/ios-glyphs/30/user--v1.png"
+										alt="user--v1" /> </a>
+							</li>
+						</ul>
+
+						<div class="elementskit-nav-identity-panel">
+							<h1 class="elementskit-site-title">
+								<a class="elementskit-nav-logo" href="index.html">
+									<img style="height: 7vh;" src="assets/img/logo.png" alt="navbar logo">
+								</a>
+							</h1>
+							<button class="elementskit-menu-close elementskit-menu-toggler" type="button">
+								<i class="icon icon-cancel"></i>
+							</button>
+						</div>
+
+					</div>
+					<div class="elementskit-menu-overlay elementskit-menu-offcanvas-elements elementskit-menu-toggler">
+					</div>
+				</nav>
+				<ul class="xs-menu-tools">
+					<li>
+						<a href="#" class="navSidebar-button">
+							<i class="icon icon-menu"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</header>
+
+	<div class="xs-sidebar-group cart-group">
+		<div class="xs-overlay xs-bg-black"></div>
+		<div class="xs-sidebar-widget">
+			<div class="sidebar-widget-container">
+				<div class="widget-heading media">
+					<div class="media-body">
+						<a href="#" class="close-side-widget">
+							<i class="icon icon-cancel"></i>
+						</a>
+					</div>
+				</div>
+				<div class="xs-empty-content">
+					<h4 class="xs-title">L O G I N</h4>
+					<p class="empty-cart-icon">
+						<img style="margin-left:0.5vw;" width="50" height="50"
+							src="https://img.icons8.com/ios-glyphs/30/user--v1.png" alt="user--v1" /> </a>
+					</p>
+					<div class="login">
+						<form action="#" class="xs-form" id="xs-contact-form">
+							<label class="input-label" for="xs-username"></label>
+							<input type="text" id="xs-username" class="form-control" placeholder="User Name / Email">
+
+							<label class="input-label" for="xs-password"></label>
+							<input type="password" id="xs-password" class="form-control" placeholder="Password">
+							<a href="#">Forgot Password?</a> <br> <a href="CreateAccount.html">Create Account</a>
+						</form>
+					</div>
+					<a class="btn btn-primary" href="#">Login</a>
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="xs-sidebar-group info-group">
+		<div class="xs-overlay xs-bg-black"></div>
+		<div class="xs-sidebar-widget">
+			<div class="sidebar-widget-container">
+				<div class="widget-heading">
+					<a href="#" class="close-side-widget">
+						<i class="icon icon-cancel"></i>
+					</a>
+				</div>
+				<div class="sidebar-textwidget">
+					<div class="sidebar-logo-wraper">
+						<a href="index.html">
+							<img style="height: 7vh;border-radius: 9px;" src="assets/img/logo.png" alt="sidebar logo"
+								draggable="false">
+						</a>
+					</div>
+					<div class="xs-sidbar-getintouch">
+						<h6 class="mb-3">Get in Touch</h6>
+						<ul class="sideabr-list-widget">
+							<li><i class="icon icon-paper-plane"></i>Aakash Kumar - B.Tech </li>
+							<li><i class="icon icon-location"></i>Roorkee Uttarakhand, INDIA</li>
+							<li><i class="icon icon-phone-call"></i>+91 9458045945</li>
+						</ul>
+					</div>
+					<div class="xs-instra-feed">
+						<p class="text-primary"><strong>Health Hub</strong></p>
+						<ul>
+							<li><img src="assets/images/instrafeed/1.jpg" alt></li>
+							<li><img src="assets/images/instrafeed/2.jpg" alt></li>
+							<li><img src="assets/images/instrafeed/3.jpg" alt></li>
+						</ul>
+					</div>
+					<div class="xs-sidebar-image">
+						<img src="assets/images/muscle_man.png" alt="muscle man">
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--  -->
+	<center>
+		<h1>Exercise <span style="color: red;">Examples</span></h1>
+	</center>
+	<center style="margin-bottom: 8px;"><input type="text" id="searchInput" placeholder="Search for an exercise" />
+		<button onclick="searchExercises()"><i class="icon icon-search"></i></button>
+	</center>
+
+	<div id="exerciseList"></div>
+	<!--  -->
+	<footer class="footer-1">
+		<div class="xs-footer-top">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-4 col-md-6">
+						<div class="footer-widget xs-mr-35">
+							<div class="xs-footer-logo">
+								<img style="height: 9vh;border-radius: 9px;" src="assets/img/logo.png"
+									alt="navbar logo">
+							</div>
+							<p>Welcome to Health Hub, where vibrant health meets compassionate care. We’re not just a
+								healthcare platform; we’re your partners in well-being.</p>
+							<ul class="xs-footer-contact-info">
+								<li>
+									<i class="icon icon-location"></i>
+									<p>Health Hub, Roorkee Uttarakhand, India - 247667</p>
+								</li>
+								<li>
+									<i class="icon icon-phone"></i>
+									<p>
+										<a class="xs-phone-number" href="tel:+91 9458045945">+91 9458045945</a>
+									</p>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-lg-4 col-md-6">
+						<div class="footer-widget">
+							<h3 class="widget-title">PAGES</h3>
+							<div class="media">
+								<div class="media-body">
+									<ul class="list-unstyled">
+										<li><a href="about.html">About Health Hub</a></li>
+										<li><a href="AI-Coach.html">AI Coach</a></li>
+										<li><a href="#parallaxie">BMI Calculator</a></li>
+										<li><a href="#">Nutrition Chart</a></li>
+										<li><a href="contact.html">Contact</a></li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-4 col-md-6">
+						<div class="footer-widget xs-footer-subscribe">
+							<h3 class="widget-title">Newsletter</h3>
+							<p>Subscribe to our Newsletter to be updated. We promise not to spam.</p>
+							<form action="#" method="POST" class="xs-subscribe-form">
+								<div class="form-group">
+									<input type="email" name="email" id="sub-input2" class="form-control"
+										placeholder="Your email">
+								</div>
+								<label for="sub-input2"></label>
+								<div class="form-group">
+									<button type="submit">subscribe</button>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="xs-footer-bottom">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-6 align-self-center">
+						<p>Copyright © 2024 Health Hub. All Rights Reserved</p>
+					</div>
+					<!-- <div class="col-md-6"> -->
+						<ul class="list-inline text-center text-md-right">
+							<li><a href="#" class="icon icon-facebook"></a></li>
+							<li><a href="#" class="icon icon-twitter"></a></li>
+							<li><a href="#" class="icon icon-linkedin"></a></li>
+							<li><a href="#" class="icon icon-instagram"></a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<script src="assets/js/jquery-3.2.1.min.js"></script>
+	<script src="assets/js/Popper.js"></script>
+	<script src="assets/js/bootstrap.min.js"></script>
+	<script src="assets/js/owl.carousel.min.js"></script>
+	<script src="assets/js/jquery.ajaxchimp.min.js"></script>
+	<script src="assets/js/jquery.magnific-popup.min.js"></script>
+	<script src="assets/js/plugins.js"></script>
+	<script src="assets/js/bmi.js"></script>
+	<script src="assets/js/comparison.js"></script>
+	<script src="assets/js/jquery.waypoints.min.js"></script>
+	<script src="assets/js/menu.js"></script>
+	<script src="assets/js/nav-tool.js"></script>
+	<script src="assets/js/scrollax.js"></script>
+	<script src="assets/js/TweenMax.min.js"></script>
+	<script src="assets/js/parallaxie.js"></script>
+	<script src="assets/js/vivus.min.js"></script>
+	<script src="assets/js/main.js"></script>
+	<!-- JS -->
+	<script>
+		const apiKey = "206c4e15e5msh95254909882aeabp197938jsn31cafc9159f4";
+		const apiUrl = "https://exercisedb.p.rapidapi.com/exercises";
+
+		// Function to fetch exercise data
+		async function fetchExercises() {
+			try {
+				const response = await fetch(`${apiUrl}?limit=25`, {
+					method: "GET",
+					headers: {
+						"X-RapidAPI-Key": apiKey,
+						"X-RapidAPI-Host": "exercisedb.p.rapidapi.com",
+					},
+				});
+
+				if (!response.ok) {
+					throw new Error("Failed to fetch exercise data");
+				}
+				const data = await response.json();
+				displayExerciseList(data);
+			} catch (error) {
+				console.error(error);
+			}
+		}
+
+		// Function to display exercise list
+		function displayExerciseList(exercises) {
+			const exerciseListContainer = document.getElementById("exerciseList");
+
+			exercises.forEach((exercise) => {
+				const card = document.createElement("div");
+				card.classList.add("exercise-card");
+
+				const img = document.createElement("img");
+				img.src = exercise.gifUrl;
+				img.alt = exercise.name;
+				card.appendChild(img);
+
+				const info = document.createElement("div");
+				info.innerHTML = `
+							<h3>${exercise.name}</h3>
+							<p>Body Part: ${exercise.bodyPart}</p>
+							<p>Equipment: ${exercise.equipment}</p>
+							<p>Target: ${exercise.target}</p>
+						`;
+				card.appendChild(info);
+
+				exerciseListContainer.appendChild(card);
+			});
+		}
+		// Fetch initial exercises
+		fetchExercises();
+		async function fetchExercises() {
+			try {
+				const response = await fetch(`${apiUrl}?limit=25`, {
+					method: "GET",
+					headers: {
+						"X-RapidAPI-Key": apiKey,
+						"X-RapidAPI-Host": "exercisedb.p.rapidapi.com",
+					},
+				});
+
+				if (!response.ok) {
+					throw new Error("Failed to fetch exercise data");
+				}
+
+				const data = await response.json();
+				displayExerciseList(data);
+			} catch (error) {
+				console.error(error);
+			}
+		}
+
+		function displayExerciseList(exercises) {
+			const exerciseListContainer = document.getElementById("exerciseList");
+			exerciseListContainer.innerHTML = ""; // Clear previous content
+
+			exercises.forEach((exercise) => {
+				const card = document.createElement("div");
+				card.classList.add("exercise-card");
+
+				const img = document.createElement("img");
+				img.src = exercise.gifUrl;
+				img.alt = exercise.name;
+				card.appendChild(img);
+
+				const info = document.createElement("div");
+				info.innerHTML = `
+							<h3>${exercise.name}</h3>
+						
+							<table class="table table-bordered">
+								<caption>-All progress takes place outside the comfort zone.</caption>								
+								<tbody>
+									<tr>
+										<td>Body Part:</td>
+										<td>${exercise.bodyPart}</td>
+									</tr>
+									<tr>
+										<td>Equipment:</td>
+										<td>${exercise.equipment}</td>
+									</tr>
+									<tr>
+										<td>Target:</td>
+										<td>${exercise.target}</td>
+									</tr>
+									
+								</tbody>
+							</table>
+						`;
+				card.appendChild(info);
+
+				exerciseListContainer.appendChild(card);
+			});
+		}
+
+		async function searchExercises() {
+			const searchTerm = document.getElementById("searchInput").value;
+			try {
+				const response = await fetch(
+					`${apiUrl}/name/${searchTerm}?limit=25`,
+					{
+						method: "GET",
+						headers: {
+							"X-RapidAPI-Key": apiKey,
+							"X-RapidAPI-Host": "exercisedb.p.rapidapi.com",
+						},
+					}
+				);
+
+				if (!response.ok) {
+					throw new Error("Failed to fetch search results");
+				}
+
+				const data = await response.json();
+				displayExerciseList(data);
+			} catch (error) {
+				console.error(error);
+			}
+		}
+
+		fetchExercises();
+	</script>
+</body>
+
+</html>

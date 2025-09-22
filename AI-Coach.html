@@ -1,0 +1,457 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<title>Health Hub</title>
+	<meta name="description" content>
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<link rel="icon" type="image/png" href="assets/img/Favicon.png">
+
+	<link rel="apple-touch-icon" href="apple-touch-icon.html">
+	<link rel="stylesheet" href="assets/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+	<link rel="stylesheet" type="text/css" href="assets/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="assets/css/animate.css">
+	<link rel="stylesheet" type="text/css" href="assets/css/iconfont.css">
+	<link rel="stylesheet" type="text/css" href="assets/css/owl.carousel.min.css">
+	<link rel="stylesheet" type="text/css" href="assets/css/owl.theme.default.min.css">
+	<link rel="stylesheet" type="text/css" href="assets/css/magnific-popup.css">
+
+	<link rel="stylesheet" href="assets/css/plugins.css" />
+
+	<link rel="stylesheet" type="text/css" href="assets/css/style.css">
+
+	<link rel="stylesheet" href="assets/css/responsive.css" />
+	<style>
+		body {
+			background-color: #ffffff;
+			font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+
+		#chatContainer {
+			position: relative;
+			max-width: 800px;
+			margin: 40px auto;
+			padding: 20px;
+			background-color: #a8bcc7;
+			border: 1px solid #b4c1ca;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+			border-radius: 10px;
+			overflow: hidden;
+			height: 64vh;
+			overflow-y: auto;
+			cursor: pointer;
+			margin-bottom: 4px;
+			margin-top: 5px;
+		}
+
+		.question {
+			margin-bottom: 20px;
+			padding: 10px;
+			background-color: #e6fcfd;
+			border-bottom: 1px solid #ddd;
+			border-radius: 10px 10px 0 0;
+			color: #313131;
+			float: right;
+		}
+
+		.answer {
+			margin-bottom: 20px;
+			padding: 10px;
+			background-color: #f6fdfd;
+			border-bottom: 1px solid #cccccc;
+			border-radius: 10px 10px 0 0;
+			color: #313131;
+			float: left;
+		}
+
+		.question::before {
+			content: 'You:';
+			font-weight: bold;
+			color: #337ab7;
+			margin-right: 10px;
+			float: left;
+		}
+
+		.answer::before {
+			content: 'AI Coach:';
+			font-weight: bold;
+			color: #337ab7;
+			margin-right: 10px;
+			float: left;
+		}
+
+		#questionForm {
+			position: relative;
+			max-width: 800px;
+			margin: 40px auto;
+			margin-top: 0px;
+			overflow: hidden;
+			display: flex;
+			gap: 9px;
+		}
+
+		#questionInput {
+			padding: 10px;
+			font-size: 16px;
+			width: 100%;
+			border: 2px solid #8db5d8;
+			border-radius: 10px;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+			overflow-y: auto;
+		}
+
+		#questionInput:focus {
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+		}
+
+		button[type="submit"] {
+			padding: 10px 20px;
+			font-size: 16px;
+			background-color: #8db5d8;
+			color: #fff;
+			border: none;
+			border-radius: 10px;
+			cursor: pointer;
+		}
+
+		button[type="submit"]:hover {
+			background-color: #6a7075;
+		}
+
+		/* Scrollbar Styles */
+
+		#chatContainer::-webkit-scrollbar {
+			width: 10px;
+			height: 10px;
+		}
+
+		#chatContainer::-webkit-scrollbar-thumb {
+			background-color: #337ab7;
+			border-radius: 10px;
+		}
+
+		#chatContainer::-webkit-scrollbar-track {
+			background-color: #f9f9f9;
+			border-radius: 10px;
+		}
+
+		/* Responsive Styles */
+
+		@media (max-width: 768px) {
+			#chatContainer {
+				margin: 20px auto;
+			}
+
+			#questionForm {
+				padding: 10px;
+			}
+
+			#questionInput {
+				font-size: 14px;
+			}
+		}
+
+		@media (max-width: 480px) {
+			#chatContainer {
+				margin: 10px auto;
+			}
+
+			.question,
+			.answer {
+				padding: 5px;
+			}
+
+			#questionForm {
+				padding: 5px;
+			}
+
+			#questionInput {
+				font-size: 12px;
+			}
+		}
+
+		/* Additional Styles */
+
+		.chat-bubble {
+			margin-bottom: 20px;
+			padding: 10px;
+			background-color: #f7f7f7;
+			border-bottom: 1px solid #ddd;
+			border-radius: 10px 10px 0 0;
+		}
+
+		.chat-bubble::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 50%;
+			transform: translateX(-50%);
+			width: 0;
+			height: 0;
+			border-style: solid;
+			border-width: 10px 10px 0 10px;
+			border-color: #f7f7f7 transparent transparent transparent;
+		}
+
+		.chat-bubble:last-child {
+			margin-bottom: 0;
+		}
+
+		.chat-bubble:last-child::before {
+			border-width: 0;
+		}
+		.img_AI{
+			/* position: absolute;
+			top: 0;
+			left: 0;transform: translate(-50%,50%); */
+			/* height: 4vh !important;
+			width: 9vw; */
+			height: 18vh !important;
+		}
+	</style>
+</head>
+
+<body>
+	<header class="elementskit-header xs-header-transparent" style="background-color: #fff;position: relative;">
+		<div class="xs-container">
+			<div class="xs-navbar">
+				<a class="xs-navbar-brand" href="index.html">
+					<img style="height: 9vh;border-radius: 9px;" src="assets/img/logo.png" alt="navbar logo">
+				</a>
+				<nav class="elementskit-navbar ml-auto">
+					<button class="elementskit-menu-hamburger elementskit-menu-toggler">
+						<span class="elementskit-menu-hamburger-icon"></span>
+						<span class="elementskit-menu-hamburger-icon"></span>
+						<span class="elementskit-menu-hamburger-icon"></span>
+					</button>
+
+					<div class="elementskit-menu-container elementskit-menu-offcanvas-elements">
+
+						<ul class="elementskit-navbar-nav nav-alignment-dynamic">
+							<li><a href="index.html">Home</a></li>
+							<li><a href="NutritionChart.html">Nutrition</a></li>
+							<li><a href="AI-Coach.html">AI Coach</a></li>
+							<li><a href="Exercise.html">Exercise</a></li>
+							<li><a href="contact.html">Contact Us</a></li>
+							<li><a href="#" class="offset-side-bar xs-modal-popup">Login <img style="margin-left:0.5vw;"
+										width="30" height="30" src="https://img.icons8.com/ios-glyphs/30/user--v1.png"
+										alt="user--v1" /> </a>
+							</li>
+						</ul>
+
+						<div class="elementskit-nav-identity-panel">
+							<h1 class="elementskit-site-title">
+								<a class="elementskit-nav-logo" href="index.html">
+									<img style="height: 7vh;" src="assets/img/logo.png" alt="navbar logo">
+								</a>
+							</h1>
+							<button class="elementskit-menu-close elementskit-menu-toggler" type="button">
+								<i class="icon icon-cancel"></i>
+							</button>
+						</div>
+
+					</div>
+					<div class="elementskit-menu-overlay elementskit-menu-offcanvas-elements elementskit-menu-toggler">
+					</div>
+				</nav>
+				<ul class="xs-menu-tools">
+					<li>
+						<a href="#" class="navSidebar-button">
+							<i class="icon icon-menu"></i>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</header>
+
+	<div class="xs-sidebar-group cart-group">
+		<div class="xs-overlay xs-bg-black"></div>
+		<div class="xs-sidebar-widget">
+			<div class="sidebar-widget-container">
+				<div class="widget-heading media">
+					<div class="media-body">
+						<a href="#" class="close-side-widget">
+							<i class="icon icon-cancel"></i>
+						</a>
+					</div>
+				</div>
+				<div class="xs-empty-content">
+					<h4 class="xs-title">L O G I N</h4>
+					<p class="empty-cart-icon">
+						<img style="margin-left:0.5vw;" width="50" height="50"
+							src="https://img.icons8.com/ios-glyphs/30/user--v1.png" alt="user--v1" /> </a>
+					</p>
+					<div class="login">
+						<form action="#" class="xs-form" id="xs-contact-form">
+							<label class="input-label" for="xs-username"></label>
+							<input type="text" id="xs-username" class="form-control" placeholder="User Name / Email">
+
+							<label class="input-label" for="xs-password"></label>
+							<input type="password" id="xs-password" class="form-control" placeholder="Password">
+							<a href="#">Forgot Password?</a> <br>
+							<a href="CreateAccount.html">Create Account</a>
+						</form>
+					</div>
+					<a class="btn btn-primary" href="#">Login</a>
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="xs-sidebar-group info-group">
+		<div class="xs-overlay xs-bg-black"></div>
+		<div class="xs-sidebar-widget">
+			<div class="sidebar-widget-container">
+				<div class="widget-heading">
+					<a href="#" class="close-side-widget">
+						<i class="icon icon-cancel"></i>
+					</a>
+				</div>
+				<div class="sidebar-textwidget">
+					<div class="sidebar-logo-wraper">
+						<a href="index.html">
+							<img style="height: 7vh;border-radius: 9px;" src="assets/img/logo.png" alt="sidebar logo"
+								draggable="false">
+						</a>
+					</div>
+					<div class="xs-sidbar-getintouch">
+						<h6 class="mb-3">Get in Touch</h6>
+						<ul class="sideabr-list-widget">
+							<li><i class="icon icon-paper-plane"></i>Aakash Kumar - B.Tech </li>
+							<li><i class="icon icon-location"></i>Roorkee Uttarakhand, INDIA</li>
+							<li><i class="icon icon-phone-call"></i>+91 9458045945</li>
+						</ul>
+					</div>
+					<div class="xs-instra-feed">
+						<p class="text-primary"><strong>Health Hub</strong></p>
+						<ul>
+							<li><img src="assets/images/instrafeed/1.jpg" alt></li>
+							<li><img src="assets/images/instrafeed/2.jpg" alt></li>
+							<li><img src="assets/images/instrafeed/3.jpg" alt></li>
+						</ul>
+					</div>
+					<div class="xs-sidebar-image">
+						<img src="assets/images/muscle_man.png" alt="muscle man">
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<center>
+		<h2 style="color: #292929;margin-bottom: 2px;">AI<span style="color: rgb(0, 204, 255);"> COACH<img class="img_AI" src="assets/img/Background_AI.gif" alt=""></span></h2>
+	</center>
+
+	<div id="chatContainer">
+	</div>
+	<form id="questionForm">
+		<input type="text" id="questionInput" placeholder="Ask your question...">
+		<button type="submit"><img width="30" height="30" src="https://img.icons8.com/ios-filled/50/sent.png"
+				alt="sent" /></button>
+	</form>
+	
+
+	<script src="assets/js/jquery-3.2.1.min.js"></script>
+	<script src="assets/js/Popper.js"></script>
+	<script src="assets/js/bootstrap.min.js"></script>
+	<script src="assets/js/owl.carousel.min.js"></script>
+	<script src="assets/js/jquery.ajaxchimp.min.js"></script>
+	<script src="assets/js/jquery.magnific-popup.min.js"></script>
+	<script src="assets/js/plugins.js"></script>
+	<script src="assets/js/bmi.js"></script>
+	<script src="assets/js/comparison.js"></script>
+	<script src="assets/js/jquery.waypoints.min.js"></script>
+	<script src="assets/js/menu.js"></script>
+	<script src="assets/js/nav-tool.js"></script>
+	<script src="assets/js/scrollax.js"></script>
+	<script src="assets/js/TweenMax.min.js"></script>
+	<script src="assets/js/parallaxie.js"></script>
+	<script src="assets/js/vivus.min.js"></script>
+	<script src="assets/js/main.js"></script>
+	<script>
+		document.addEventListener('DOMContentLoaded', () => {
+			const chatContainer = document.getElementById('chatContainer');
+			const questionForm = document.getElementById('questionForm');
+			const questionInput = document.getElementById('questionInput');
+			const greetingElement = document.createElement('div');
+			greetingElement.classList.add('answer');
+			greetingElement.textContent = `Hey! I am your AI coach`;
+			if (chatContainer.children.length === 0) {
+				chatContainer.appendChild(greetingElement);
+			}
+
+
+			chatContainer.appendChild(greetingElement);
+			questionForm.addEventListener('submit', async (event) => {
+				event.preventDefault();
+				if (greetingElement.parentNode) {
+					greetingElement.parentNode.removeChild(greetingElement);
+				}
+				const question = questionInput.value.trim();
+				if (question !== '') {
+					displayQuestion(question);
+					await fetchAnswer(question);
+				}
+				questionInput.value = '';
+
+			});
+
+			async function fetchAnswer(question) {
+				const url = 'https://open-ai21.p.rapidapi.com/conversationgpt35';
+				const apiKey = '206c4e15e5msh95254909882aeabp197938jsn31cafc9159f4'; // Replace with your RapidAPI key
+
+				const options = {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json',
+						'X-RapidAPI-Key': apiKey,
+						'X-RapidAPI-Host': 'open-ai21.p.rapidapi.com'
+					},
+					body: JSON.stringify({
+						messages: [{ role: 'user', content: question }],
+						web_access: false,
+						system_prompt: '',
+						temperature: 0.9,
+						top_k: 5,
+						top_p: 0.9,
+						max_tokens: 256
+					})
+				};
+
+				try {
+					const response = await fetch(url, options);
+					const data = await response.json();
+
+					if (data.result) {
+						const answer = data.result;
+						displayAnswer(answer);
+					} else {
+						console.error('Invalid response data:', data);
+					}
+				} catch (error) {
+					console.error('Error fetching answer:', error);
+				}
+			}
+
+			function displayQuestion(question) {
+				const questionElement = document.createElement('div');
+				questionElement.classList.add('question');
+				questionElement.textContent = ` ${question}`;
+				chatContainer.appendChild(questionElement);
+			}
+
+			function displayAnswer(answer) {
+				const answerElement = document.createElement('div');
+				answerElement.classList.add('answer');
+				answerElement.textContent = `${answer}`;
+				chatContainer.appendChild(answerElement);
+			}
+		});
+	</script>
+</body>
+
+</html>
